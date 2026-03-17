@@ -1,0 +1,206 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    @apply bg-cream text-ink font-sans;
+    line-height: 1.75;
+  }
+
+  picture {
+    display: block;
+    max-width: 100%;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  ::selection {
+    background: rgba(0, 0, 0, 0.07);
+    color: #1a1a1a;
+  }
+
+  * {
+    box-shadow: none !important;
+  }
+}
+
+@layer components {
+  /* Thin partial-width line — spans only ~200px */
+  .line-partial {
+    width: 180px;
+    height: 1px;
+    background: #d6d3cd;
+  }
+
+  /* Gold thin offset border (no shadow) */
+  .frame-gold {
+    position: relative;
+  }
+  .frame-gold::after {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    border: 1px solid rgba(197, 165, 114, 0.3);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  /* Hero title text-shadow for legibility on image overlap */
+  .hero-title-shadow {
+    text-shadow:
+      0 0 50px rgba(253, 252, 248, 0.97),
+      0 0 100px rgba(253, 252, 248, 0.85),
+      0 2px 30px rgba(253, 252, 248, 0.7);
+  }
+
+  .hero-title-soft-shadow {
+    text-shadow:
+      0 2px 16px rgba(0, 0, 0, 0.22),
+      0 1px 6px rgba(0, 0, 0, 0.2);
+  }
+
+  /* Ultra-thin section divider */
+  .line-thin {
+    height: 0.5px;
+    background: rgba(26, 26, 26, 0.08);
+  }
+
+  /* Outer ring for rotating seals */
+  .seal-ring {
+    position: relative;
+  }
+
+  .lang-switch-btn {
+    position: relative;
+    --lang-pill-w: 58px;
+    --lang-pill-h: 28px;
+    --lang-pill-border: 2px;
+    padding-inline: 0;
+  }
+
+  .lang-switch-active {
+    min-width: var(--lang-pill-w);
+    padding-inline: 0.85rem;
+  }
+
+  .lang-switch-draw {
+    position: relative;
+  }
+
+  .lang-switch-trace {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: var(--lang-pill-w);
+    height: var(--lang-pill-h);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 120ms linear;
+  }
+
+  .lang-switch-trace-path {
+    fill: none;
+    stroke: #B8913F;
+    stroke-width: var(--lang-pill-border);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    transition: stroke-dashoffset 760ms cubic-bezier(0.34, 0.02, 0.2, 1);
+  }
+
+  .lang-switch-draw:hover .lang-switch-trace,
+  .lang-switch-draw:focus-visible .lang-switch-trace {
+    opacity: 1;
+  }
+
+  .lang-switch-draw:hover .lang-switch-trace-path,
+  .lang-switch-draw:focus-visible .lang-switch-trace-path {
+    stroke-dashoffset: 0;
+  }
+
+  .lang-switch-trace-static .lang-switch-trace-path {
+    stroke-dashoffset: 0;
+  }
+
+  .lang-switch-trace-static {
+    opacity: 1;
+  }
+
+  .brand-logo-font {
+    font-family: var(--font-dm-serif-display), "DM Serif Display", Georgia, serif !important;
+    font-weight: 600 !important;
+    font-style: normal !important;
+    text-shadow: none;
+  }
+
+  @keyframes gold-word-shimmer {
+    0% {
+      background-position: 0% 50%;
+      opacity: 0.96;
+    }
+    50% {
+      background-position: 100% 50%;
+      opacity: 1;
+    }
+    100% {
+      background-position: 0% 50%;
+      opacity: 0.96;
+    }
+  }
+
+  @keyframes gold-word-pulse-fallback {
+    0%,
+    100% {
+      color: #B8913F;
+      opacity: 0.95;
+    }
+    50% {
+      color: #f4c255;
+      opacity: 1;
+    }
+  }
+
+  .gold-word-animated {
+    display: inline-block;
+    background-image: linear-gradient(
+      90deg,
+      #b67800 0%,
+      #B8913F 22%,
+      #f4c255 50%,
+      #B8913F 78%,
+      #b67800 100%
+    );
+    background-size: 220% 100%;
+    background-position: 0% 50%;
+    background-repeat: no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+    -webkit-text-fill-color: transparent;
+    animation: gold-word-shimmer 2.8s linear infinite;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+
+  @supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+    .gold-word-animated {
+      background: none;
+      color: #B8913F !important;
+      animation: gold-word-pulse-fallback 2.8s ease-in-out infinite;
+    }
+  }
+}
